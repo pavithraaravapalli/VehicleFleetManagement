@@ -1,8 +1,611 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "FleetFlow PRO — Commercial Vehicle Fleet Management Platform";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- =================================================================== -->
+<!-- SECTION B — HERO                                                    -->
+<!-- =================================================================== -->
+<section id="top" class="hero-section py-5 py-lg-6" style="background: linear-gradient(135deg, var(--fleet-navy-dark) 0%, var(--fleet-navy) 65%, #1e3a6d 100%); color: #ffffff; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -100px; right: -80px; width: 480px; height: 480px; background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, rgba(37, 99, 235, 0) 70%); border-radius: 50%; pointer-events: none;"></div>
+    <div style="position: absolute; bottom: -120px; left: -100px; width: 420px; height: 420px; background: radial-gradient(circle, rgba(219, 234, 254, 0.12) 0%, rgba(219, 234, 254, 0) 70%); border-radius: 50%; pointer-events: none;"></div>
+
+    <div class="container px-3 px-lg-4 position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-5 py-4">
+            <div class="col-12 col-lg-6">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3" style="background-color: rgba(37, 99, 235, 0.22); border: 1px solid rgba(96, 165, 250, 0.35);">
+                    <span class="badge rounded-pill bg-primary px-2" style="font-size: 0.72rem; letter-spacing: 0.04em;">ENTERPRISE</span>
+                    <span class="small text-white-50 fw-semibold" style="letter-spacing: 0.03em;">FLEET OPERATIONS MANAGEMENT PLATFORM</span>
+                </div>
+
+                <h1 class="display-5 fw-bold text-white mb-3" style="line-height: 1.15; letter-spacing: -0.025em;">
+                    Take Control of Every Vehicle.<br />
+                    <span style="color: #60a5fa;">Manage Every Journey.</span>
+                </h1>
+
+                <p class="lead mb-4" style="color: #cbd5e1; font-size: 1.15rem; line-height: 1.65; max-width: 540px;">
+                    From vehicle allocation and driver coordination to transport booking and trip management, FleetFlow PRO brings your entire fleet operation into one organized platform.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 align-items-center mb-4 pb-2">
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg px-4 py-3 rounded-pill fw-semibold shadow-sm d-inline-flex align-items-center gap-2" style="background-color: var(--fleet-primary); border-color: var(--fleet-primary);">
+                        <span>Get Started</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="#platform" class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill fw-semibold">
+                        Explore Platform
+                    </a>
+                </div>
+
+                <div class="pt-3 border-top border-white border-opacity-15 d-flex flex-wrap gap-4 small" style="color: #cbd5e1;">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-shield-check text-primary fs-5"></i>
+                        <span>Role-Based Access Control</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-speedometer2 text-primary fs-5"></i>
+                        <span>Audited Odometer Telemetry</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-geo-alt text-primary fs-5"></i>
+                        <span>Live GPS Fleet Tracking</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="position-relative hero-showcase-wrapper">
+                    <!-- Main Window Container -->
+                    <div class="rounded-4 overflow-hidden shadow-2xl border border-white border-opacity-20 position-relative" style="background-color: #0b1324; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45), 0 0 40px rgba(37, 99, 235, 0.2);">
+                        <!-- Console Header -->
+                        <div class="px-3 py-2 border-bottom border-white border-opacity-10 d-flex justify-content-between align-items-center" style="background-color: rgba(15, 23, 42, 0.95);">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="rounded-circle d-inline-block" style="width: 10px; height: 10px; background-color: #ef4444;"></span>
+                                <span class="rounded-circle d-inline-block" style="width: 10px; height: 10px; background-color: #f59e0b;"></span>
+                                <span class="rounded-circle d-inline-block" style="width: 10px; height: 10px; background-color: #10b981;"></span>
+                                <span class="small text-white ms-2 font-monospace" style="font-size: 0.75rem; letter-spacing: 0.02em;">fleetflow.pro / platform-command-center</span>
+                            </div>
+                            <span class="badge bg-primary bg-opacity-25 text-white border border-primary border-opacity-25" style="font-size: 0.68rem;">
+                                <i class="bi bi-layers-fill me-1"></i> FULL SUITE
+                            </span>
+                        </div>
+
+                        <!-- System Modules Sub-Navigation Bar -->
+                        <div class="px-3 py-2 border-bottom border-white border-opacity-10 d-flex flex-wrap gap-1 align-items-center" style="background-color: rgba(20, 33, 61, 0.85); font-size: 0.75rem;">
+                            <span class="badge bg-primary text-white px-2 py-1"><i class="bi bi-truck me-1"></i>Vehicles</span>
+                            <span class="badge bg-white bg-opacity-10 text-white px-2 py-1"><i class="bi bi-person-badge me-1"></i>Drivers</span>
+                            <span class="badge bg-white bg-opacity-10 text-white px-2 py-1"><i class="bi bi-clipboard2-check me-1"></i>Bookings</span>
+                            <span class="badge bg-white bg-opacity-10 text-white px-2 py-1"><i class="bi bi-signpost-2 me-1"></i>Trip Logs</span>
+                            <span class="badge bg-white bg-opacity-10 text-white px-2 py-1"><i class="bi bi-tools me-1"></i>Maintenance</span>
+                            <span class="badge bg-white bg-opacity-10 text-white px-2 py-1"><i class="bi bi-fuel-pump me-1"></i>Fuel</span>
+                        </div>
+
+                        <!-- Commercial Vehicle Fleet Image -->
+                        <div class="position-relative overflow-hidden" style="max-height: 380px;">
+                            <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=80" 
+                                 alt="Commercial Vehicle Fleet Management System" 
+                                 class="img-fluid w-100 d-block" 
+                                 style="max-height: 380px; object-fit: cover;" />
+                            
+                            <!-- Bottom System Overview Telemetry Bar -->
+                            <div class="position-absolute bottom-0 start-0 end-0 p-3" style="background: linear-gradient(to top, rgba(11, 19, 36, 0.96) 0%, rgba(11, 19, 36, 0.75) 60%, rgba(11, 19, 36, 0) 100%);">
+                                <div class="row g-2 text-center text-white small">
+                                    <div class="col-3 border-end border-white border-opacity-10">
+                                        <div class="fw-bold text-white fs-6">Fleet</div>
+                                        <div class="text-white-50" style="font-size: 0.7rem;">Vans &bull; Sedans &bull; SUVs</div>
+                                    </div>
+                                    <div class="col-3 border-end border-white border-opacity-10">
+                                        <div class="fw-bold text-white fs-6">Drivers</div>
+                                        <div class="text-white-50" style="font-size: 0.7rem;">Verified &bull; Licensed</div>
+                                    </div>
+                                    <div class="col-3 border-end border-white border-opacity-10">
+                                        <div class="fw-bold text-white fs-6">Trips</div>
+                                        <div class="text-white-50" style="font-size: 0.7rem;">Odometer Audited</div>
+                                    </div>
+                                    <div class="col-3">
+                                        <div class="fw-bold text-white fs-6">Operations</div>
+                                        <div class="text-white-50" style="font-size: 0.7rem;">Fuel &bull; Servicing</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Card 1: Whole Project Scope (Top Right) -->
+                    <div class="card p-3 shadow-lg border-0 rounded-3 position-absolute d-none d-sm-flex" style="top: -24px; right: -16px; background-color: #ffffff; color: var(--fleet-navy); max-width: 280px; z-index: 3; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25) !important;">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="badge bg-primary text-white rounded-pill px-2 py-1" style="font-size: 0.65rem;">
+                                <i class="bi bi-grid-fill me-1"></i> FLEET PLATFORM
+                            </span>
+                            <span class="text-muted small" style="font-size: 0.7rem;">End-to-End</span>
+                        </div>
+                        <div class="fw-bold small text-dark mb-1">
+                            Complete Fleet Management System
+                        </div>
+                        <div class="text-muted small" style="font-size: 0.75rem; line-height: 1.4;">
+                            Vehicle Inventory &bull; Driver Roster &bull; Booking Requests &bull; Trip Logs &bull; Maintenance
+                        </div>
+                    </div>
+
+                    <!-- Floating Card 2: 3 Dedicated Role Portals (Bottom Left) -->
+                    <div class="card p-3 shadow-lg border-0 rounded-3 position-absolute d-none d-sm-flex" style="bottom: -22px; left: -20px; background-color: #ffffff; color: var(--fleet-navy); max-width: 270px; z-index: 3; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25) !important;">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="p-2 rounded-2 bg-primary bg-opacity-10 text-primary">
+                                <i class="bi bi-people-fill fs-3"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold small text-dark">3 Role Workspaces</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Admin &bull; Driver &bull; Passenger Portals</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- SECTION C — PLATFORM PREVIEW                                        -->
+<!-- =================================================================== -->
+<section id="platform" class="py-5 py-lg-6 bg-white border-bottom">
+    <div class="container px-3 px-lg-4">
+        <div class="text-center max-w-700 mx-auto mb-5" style="max-width: 740px;">
+            <div class="d-inline-flex align-items-center gap-1 text-primary fw-semibold small text-uppercase mb-2">
+                <i class="bi bi-display"></i> Operational Platform Preview
+            </div>
+            <h2 class="display-6 fw-bold mb-3" style="color: var(--fleet-navy);">
+                Operational Clarity Across Every Vehicle and Trip
+            </h2>
+            <p class="text-muted">
+                A unified platform built for fleet managers, dispatchers, corporate staff, and commercial drivers. Real-time coordination with zero data guesswork.
+            </p>
+        </div>
+
+        <div class="card shadow-lg border rounded-4 overflow-hidden bg-light mb-4">
+            <div class="p-3 border-bottom d-flex justify-content-between align-items-center" style="background-color: var(--fleet-navy); color: #ffffff;">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="rounded-circle d-inline-block" style="width: 10px; height: 10px; background-color: #ef4444;"></span>
+                    <span class="rounded-circle d-inline-block" style="width: 10px; height: 10px; background-color: #f59e0b;"></span>
+                    <span class="rounded-circle d-inline-block" style="width: 10px; height: 10px; background-color: #10b981;"></span>
+                    <span class="small fw-semibold text-white-50 ms-2 font-monospace">fleetflow.pro / operations-command-center</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-white bg-opacity-10 text-white border border-white border-opacity-10 small">Live System</span>
+                </div>
+            </div>
+
+            <div class="p-4 p-md-5">
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-4">
+                        <div class="card p-3 border shadow-sm rounded-3 bg-white">
+                            <span class="text-muted small fw-semibold text-uppercase d-block" style="font-size: 0.72rem;">Vehicle Asset Management</span>
+                            <div class="fs-4 fw-bold text-dark mt-1">Verified Fleet Inventory</div>
+                            <div class="small text-muted mt-1">Tracks registration, seating capacity, fuel type, and maintenance state.</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="card p-3 border shadow-sm rounded-3 bg-white">
+                            <span class="text-muted small fw-semibold text-uppercase d-block" style="font-size: 0.72rem;">Dispatch Scheduling</span>
+                            <div class="fs-4 fw-bold text-primary mt-1">Zero Overlap Allocation</div>
+                            <div class="small text-muted mt-1">Automated validation ensures vehicles and drivers are never double-booked.</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="card p-3 border shadow-sm rounded-3 bg-white">
+                            <span class="text-muted small fw-semibold text-uppercase d-block" style="font-size: 0.72rem;">Odometer Auditing</span>
+                            <div class="fs-4 fw-bold text-success mt-1">Departure to Arrival</div>
+                            <div class="small text-muted mt-1">Audited start and end odometer readings compute exact route variance.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border rounded-3 bg-white shadow-sm overflow-hidden">
+                    <div class="p-3 border-bottom d-flex justify-content-between align-items-center bg-light">
+                        <div class="fw-bold small text-dark"><i class="bi bi-signpost-2 text-primary me-2"></i>Active Fleet Dispatches &amp; Transport Schedule</div>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle small">Operational</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0 small">
+                            <thead class="table-light text-secondary text-uppercase">
+                                <tr>
+                                    <th class="ps-3">Trip Identifier</th>
+                                    <th>Route</th>
+                                    <th>Assigned Vehicle</th>
+                                    <th>Commercial Driver</th>
+                                    <th>Lifecycle Status</th>
+                                    <th class="text-end pe-3">Telemetry</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="ps-3 fw-bold text-dark font-monospace">#7004</td>
+                                    <td>
+                                        <div class="fw-semibold text-dark">Pune HQ &rarr; Mumbai Tech Park</div>
+                                        <div class="text-muted" style="font-size: 0.72rem;">Scheduled Departure: 08:30</div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-semibold">Toyota Hilux</div>
+                                        <span class="badge bg-light text-dark border">FL-04-GH-4004</span>
+                                    </td>
+                                    <td>
+                                        <div>Rohan Kulkarni</div>
+                                        <div class="text-muted" style="font-size: 0.72rem;">License: MH-14-2018-00912</div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-1">In Progress</span>
+                                    </td>
+                                    <td class="text-end pe-3">
+                                        <span class="text-muted font-monospace">GPS Active</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- SECTION D — PLATFORM CAPABILITIES                                   -->
+<!-- =================================================================== -->
+<section id="features" class="py-5 py-lg-6" style="background-color: var(--fleet-bg);">
+    <div class="container px-3 px-lg-4">
+        <div class="text-center max-w-700 mx-auto mb-5" style="max-width: 720px;">
+            <div class="d-inline-flex align-items-center gap-1 text-primary fw-semibold small text-uppercase mb-2">
+                <i class="bi bi-grid-fill"></i> Core System Capabilities
+            </div>
+            <h2 class="display-6 fw-bold mb-3" style="color: var(--fleet-navy);">
+                Everything Your Fleet Needs. In One Platform.
+            </h2>
+            <p class="text-muted">
+                Each module within FleetFlow PRO is purpose-built to streamline vehicle logistics, driver compliance, and transparent journey management.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 p-4 border rounded-4 shadow-sm bg-white">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-3 p-3 mb-3" style="width: 48px; height: 48px; background-color: var(--fleet-primary-light); color: var(--fleet-primary);">
+                        <i class="bi bi-truck-front-fill fs-5"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2 fs-6">Vehicle Management</h5>
+                    <p class="text-muted small mb-0" style="line-height: 1.6;">
+                        Maintain comprehensive asset profiles, registration numbers, seating capacities, fuel types, and availability statuses.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 p-4 border rounded-4 shadow-sm bg-white">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-3 p-3 mb-3" style="width: 48px; height: 48px; background-color: var(--fleet-primary-light); color: var(--fleet-primary);">
+                        <i class="bi bi-person-badge-fill fs-5"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2 fs-6">Driver Management</h5>
+                    <p class="text-muted small mb-0" style="line-height: 1.6;">
+                        Track commercial driver licenses, contact information, duty availability, and verified passenger ratings.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 p-4 border rounded-4 shadow-sm bg-white">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-3 p-3 mb-3" style="width: 48px; height: 48px; background-color: var(--fleet-primary-light); color: var(--fleet-primary);">
+                        <i class="bi bi-calendar2-plus-fill fs-5"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2 fs-6">Transport Booking</h5>
+                    <p class="text-muted small mb-0" style="line-height: 1.6;">
+                        Enable corporate personnel and passengers to submit point-to-point and intercity travel requisitions with scheduled timelines.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 p-4 border rounded-4 shadow-sm bg-white">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-3 p-3 mb-3" style="width: 48px; height: 48px; background-color: var(--fleet-primary-light); color: var(--fleet-primary);">
+                        <i class="bi bi-signpost-split-fill fs-5"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2 fs-6">Trip Scheduling</h5>
+                    <p class="text-muted small mb-0" style="line-height: 1.6;">
+                        Intelligent dispatch assignment that aligns vehicle capacity, driver schedules, and travel timelines with zero scheduling conflicts.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 p-4 border rounded-4 shadow-sm bg-white">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-3 p-3 mb-3" style="width: 48px; height: 48px; background-color: var(--fleet-primary-light); color: var(--fleet-primary);">
+                        <i class="bi bi-geo-alt-fill fs-5"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2 fs-6">Fleet Monitoring</h5>
+                    <p class="text-muted small mb-0" style="line-height: 1.6;">
+                        Interactive GPS fleet map telemetry with real-time location coordinates, route visibility, and journey tracking.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 p-4 border rounded-4 shadow-sm bg-white">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-3 p-3 mb-3" style="width: 48px; height: 48px; background-color: var(--fleet-primary-light); color: var(--fleet-primary);">
+                        <i class="bi bi-fuel-pump-fill fs-5"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2 fs-6">Fuel Management</h5>
+                    <p class="text-muted small mb-0" style="line-height: 1.6;">
+                        Comprehensive fuel purchase logs, price-per-liter monitoring, station records, and journey mileage auditing.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 p-4 border rounded-4 shadow-sm bg-white">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-3 p-3 mb-3" style="width: 48px; height: 48px; background-color: var(--fleet-primary-light); color: var(--fleet-primary);">
+                        <i class="bi bi-tools fs-5"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2 fs-6">Maintenance Management</h5>
+                    <p class="text-muted small mb-0" style="line-height: 1.6;">
+                        Scheduled servicing alerts, maintenance logs, and vehicle issue reporting to prevent unexpected road breakdowns.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 p-4 border rounded-4 shadow-sm bg-white">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-3 p-3 mb-3" style="width: 48px; height: 48px; background-color: var(--fleet-primary-light); color: var(--fleet-primary);">
+                        <i class="bi bi-graph-up-arrow fs-5"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2 fs-6">Reports and Analytics</h5>
+                    <p class="text-muted small mb-0" style="line-height: 1.6;">
+                        Business intelligence exports, fleet utilization trends, and operational cost breakdown metrics calculated from SQL records.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- SECTION E — HOW IT WORKS                                            -->
+<!-- =================================================================== -->
+<section id="how-it-works" class="py-5 py-lg-6 bg-white border-top border-bottom">
+    <div class="container px-3 px-lg-4">
+        <div class="text-center max-w-700 mx-auto mb-5" style="max-width: 740px;">
+            <div class="d-inline-flex align-items-center gap-1 text-primary fw-semibold small text-uppercase mb-2">
+                <i class="bi bi-arrow-repeat"></i> Connected Lifecycle
+            </div>
+            <h2 class="display-6 fw-bold mb-3" style="color: var(--fleet-navy);">
+                From Transport Request to Completed Journey
+            </h2>
+            <p class="text-muted">
+                A connected, three-step operational workflow that unites corporate passengers, fleet dispatchers, and commercial drivers.
+            </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-12 col-md-4">
+                <div class="card p-4 border rounded-4 text-center h-100 bg-light">
+                    <div class="font-monospace fw-bold text-primary mb-2" style="font-size: 1.25rem;">01</div>
+                    <h5 class="fw-bold text-dark mb-2">Request Transport</h5>
+                    <p class="text-muted small mb-0" style="line-height: 1.6;">
+                        Users submit their transport requirements including pickup point, destination, passenger count, and departure schedule.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card p-4 border rounded-4 text-center h-100 bg-light">
+                    <div class="font-monospace fw-bold text-primary mb-2" style="font-size: 1.25rem;">02</div>
+                    <h5 class="fw-bold text-dark mb-2">Approve and Assign</h5>
+                    <p class="text-muted small mb-0" style="line-height: 1.6;">
+                        Administrators review requests, verify vehicle capacity, and assign available vehicles and qualified drivers.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card p-4 border rounded-4 text-center h-100 bg-light">
+                    <div class="font-monospace fw-bold text-primary mb-2" style="font-size: 1.25rem;">03</div>
+                    <h5 class="fw-bold text-dark mb-2">Complete the Journey</h5>
+                    <p class="text-muted small mb-0" style="line-height: 1.6;">
+                        Drivers execute assigned trips, record verified start and end odometer readings, and log operational fuel refills.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- SECTION F — ROLE-BASED PLATFORM                                     -->
+<!-- =================================================================== -->
+<section id="solutions" class="py-5 py-lg-6" style="background-color: var(--fleet-bg);">
+    <div class="container px-3 px-lg-4">
+        <div class="text-center max-w-700 mx-auto mb-5" style="max-width: 720px;">
+            <div class="d-inline-flex align-items-center gap-1 text-primary fw-semibold small text-uppercase mb-2">
+                <i class="bi bi-people-fill"></i> Dedicated Portals
+            </div>
+            <h2 class="display-6 fw-bold mb-3" style="color: var(--fleet-navy);">
+                One Platform. Three Dedicated Workspaces.
+            </h2>
+            <p class="text-muted">
+                Each role in your organization accesses an interface tailored specifically to their operational requirements.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <div class="card h-100 p-4 border rounded-4 shadow-sm bg-white">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="badge bg-navy px-3 py-1 rounded-pill small" style="background-color: var(--fleet-navy); color: #fff;">ADMIN</span>
+                        <i class="bi bi-sliders text-muted fs-5"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2">Command &amp; Oversight</h5>
+                    <p class="text-muted small mb-3" style="line-height: 1.6;">
+                        Manage vehicles, drivers, bookings, assignments, and fleet operations.
+                    </p>
+                    <ul class="list-unstyled small text-muted mb-0 d-flex flex-column gap-2 pt-2 border-top">
+                        <li><i class="bi bi-check-lg text-primary me-2"></i>Executive fleet command center</li>
+                        <li><i class="bi bi-check-lg text-primary me-2"></i>Vehicle inventory and driver roster CRUD</li>
+                        <li><i class="bi bi-check-lg text-primary me-2"></i>Transport approval and dispatch console</li>
+                        <li><i class="bi bi-check-lg text-primary me-2"></i>Maintenance alerts and BI report exports</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card h-100 p-4 border rounded-4 shadow-sm bg-white">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="badge bg-primary px-3 py-1 rounded-pill small">DRIVER</span>
+                        <i class="bi bi-speedometer2 text-muted fs-5"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2">Operational Terminal</h5>
+                    <p class="text-muted small mb-3" style="line-height: 1.6;">
+                        View assigned journeys, manage trip execution, record odometer readings, and report issues.
+                    </p>
+                    <ul class="list-unstyled small text-muted mb-0 d-flex flex-column gap-2 pt-2 border-top">
+                        <li><i class="bi bi-check-lg text-primary me-2"></i>My assigned journeys and daily schedule</li>
+                        <li><i class="bi bi-check-lg text-primary me-2"></i>Start and complete trip with odometer logs</li>
+                        <li><i class="bi bi-check-lg text-primary me-2"></i>Fuel purchase expense recording</li>
+                        <li><i class="bi bi-check-lg text-primary me-2"></i>Vehicle fault and defect ticketing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card h-100 p-4 border rounded-4 shadow-sm bg-white">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="badge bg-secondary px-3 py-1 rounded-pill small">USER</span>
+                        <i class="bi bi-person text-muted fs-5"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-2">Staff Transport Portal</h5>
+                    <p class="text-muted small mb-3" style="line-height: 1.6;">
+                        Request transport, view booking status, and access trip history.
+                    </p>
+                    <ul class="list-unstyled small text-muted mb-0 d-flex flex-column gap-2 pt-2 border-top">
+                        <li><i class="bi bi-check-lg text-primary me-2"></i>Fast point-to-point booking request form</li>
+                        <li><i class="bi bi-check-lg text-primary me-2"></i>Live request approval status tracking</li>
+                        <li><i class="bi bi-check-lg text-primary me-2"></i>Assigned vehicle and driver contact info</li>
+                        <li><i class="bi bi-check-lg text-primary me-2"></i>Post-trip driver rating and review</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- SECTION G — WHY FLEETFLOW PRO                                       -->
+<!-- =================================================================== -->
+<section id="about" class="py-5 py-lg-6 bg-white border-top border-bottom">
+    <div class="container px-3 px-lg-4">
+        <div class="row align-items-center g-5">
+            <div class="col-12 col-lg-6">
+                <div class="d-inline-flex align-items-center gap-1 text-primary fw-semibold small text-uppercase mb-2">
+                    <i class="bi bi-award-fill"></i> Proven Operational Benefits
+                </div>
+                <h2 class="display-6 fw-bold mb-3" style="color: var(--fleet-navy);">
+                    Why Organizations Choose FleetFlow PRO
+                </h2>
+                <p class="text-muted mb-4" style="line-height: 1.7;">
+                    FleetFlow PRO was designed from the ground up to replace manual spreadsheets, disjointed logbooks, and untracked vehicle allocations with structured, database-backed governance.
+                </p>
+
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="p-3 border rounded-3 bg-light h-100">
+                            <strong class="text-dark d-block mb-1">Centralized Fleet Records</strong>
+                            <span class="small text-muted">Consolidate all vehicle and driver compliance files in a single operational repository.</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 border rounded-3 bg-light h-100">
+                            <strong class="text-dark d-block mb-1">Organized Transport Requests</strong>
+                            <span class="small text-muted">Eliminate unstructured messages with auditable staff transport requisitions.</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 border rounded-3 bg-light h-100">
+                            <strong class="text-dark d-block mb-1">Better Coordination</strong>
+                            <span class="small text-muted">Align passenger requirements with available vehicles and verified drivers.</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 border rounded-3 bg-light h-100">
+                            <strong class="text-dark d-block mb-1">Structured Trip History</strong>
+                            <span class="small text-muted">Every kilometer audited from verified start odometer to trip conclusion.</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 border rounded-3 bg-light h-100">
+                            <strong class="text-dark d-block mb-1">Fuel &amp; Maintenance Records</strong>
+                            <span class="small text-muted">Audit fuel consumption and prevent unexpected breakdowns with service alerts.</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 border rounded-3 bg-light h-100">
+                            <strong class="text-dark d-block mb-1">Role-Based Access Control</strong>
+                            <span class="small text-muted">Strict security ensures staff, drivers, and admins only see authorized views.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="card p-4 p-md-5 border-0 shadow-lg rounded-4 text-white" style="background: linear-gradient(135deg, var(--fleet-navy) 0%, var(--fleet-navy-dark) 100%);">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="brand-icon me-3" style="width: 44px; height: 44px; background-color: var(--fleet-primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff;">
+                            <i class="bi bi-truck-front-fill"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-0">FleetFlow <span class="brand-badge">PRO</span></h4>
+                            <div class="small" style="color: #cbd5e1;">Commercial Fleet Software System</div>
+                        </div>
+                    </div>
+
+                    <p class="small mb-4" style="color: #e2e8f0; line-height: 1.7;">
+                        Built on Microsoft ASP.NET Core 10, Entity Framework Core, and SQL Server, FleetFlow PRO provides true data persistence, transaction safety, and clean software architecture.
+                    </p>
+
+                    <div class="p-3 rounded-3 mb-4" style="background-color: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15);">
+                        <div class="small text-uppercase fw-semibold mb-2" style="color: #cbd5e1;">Core Tech Architecture</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-white bg-opacity-15 text-white border border-white border-opacity-20">C# / .NET 10</span>
+                            <span class="badge bg-white bg-opacity-15 text-white border border-white border-opacity-20">SQL Server LocalDB</span>
+                            <span class="badge bg-white bg-opacity-15 text-white border border-white border-opacity-20">EF Core 10</span>
+                            <span class="badge bg-white bg-opacity-15 text-white border border-white border-opacity-20">Identity RBAC</span>
+                            <span class="badge bg-white bg-opacity-15 text-white border border-white border-opacity-20">Leaflet.js Mapping</span>
+                        </div>
+                    </div>
+
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-primary w-100 py-3 rounded-pill fw-semibold shadow-sm" style="background-color: var(--fleet-primary); border-color: var(--fleet-primary);">
+                        <i class="bi bi-arrow-right-circle me-1"></i> Get Started with FleetFlow PRO
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =================================================================== -->
+<!-- SECTION H — FINAL CTA                                               -->
+<!-- =================================================================== -->
+<section class="py-5 py-lg-6" style="background: linear-gradient(135deg, var(--fleet-navy-dark) 0%, var(--fleet-navy) 100%); color: #ffffff;">
+    <div class="container px-3 px-lg-4 text-center">
+        <div class="max-w-700 mx-auto" style="max-width: 680px;">
+            <h2 class="display-6 fw-bold mb-3 text-white">
+                Ready to Bring Your Fleet Operations Together?
+            </h2>
+            <p class="lead mb-4" style="color: #cbd5e1; font-size: 1.15rem; line-height: 1.6;">
+                Manage your vehicles, coordinate drivers, and organize every journey from one platform.
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg px-5 py-3 rounded-pill fw-semibold shadow-sm" style="background-color: var(--fleet-primary); border-color: var(--fleet-primary);">
+                    Get Started
+                </a>
+                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill fw-semibold">
+                    Sign In to Portal
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

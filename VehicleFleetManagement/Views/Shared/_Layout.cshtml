@@ -410,25 +410,49 @@
 else
 {
     <!-- ========================================== -->
-    <!-- Unauthenticated Public Layout (Login/Register/Recovery) -->
+    <!-- Unauthenticated Public Layout (Landing / Auth / Public) -->
     <!-- ========================================== -->
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: var(--fleet-navy); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background-color: var(--fleet-navy); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
             <div class="container px-3 px-lg-4">
-                <a class="navbar-brand d-flex align-items-center" asp-controller="Account" asp-action="Login">
-                    <div class="brand-icon me-2" style="width: 34px; height: 34px; background-color: var(--fleet-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff;">
+                <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                    <div class="brand-icon me-2" style="width: 36px; height: 36px; background-color: var(--fleet-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff;">
                         <i class="bi bi-truck-front-fill fs-5"></i>
                     </div>
-                    <span class="fw-bold text-white">FleetFlow <span class="brand-badge">PRO</span></span>
+                    <span class="fw-bold text-white fs-5">FleetFlow <span class="brand-badge">PRO</span></span>
                 </a>
+
+                <button class="navbar-toggler border-0 shadow-none text-light" type="button" data-bs-toggle="collapse" data-bs-target="#publicNav" aria-controls="publicNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="bi bi-list fs-2"></i>
+                </button>
                 
-                <div class="d-flex align-items-center gap-2">
-                    <a class="btn btn-sm btn-outline-light px-3" asp-controller="Account" asp-action="Login">
-                        <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
-                    </a>
-                    <a class="btn btn-sm btn-primary px-3" style="background-color: var(--fleet-primary); border-color: var(--fleet-primary);" asp-controller="Account" asp-action="Register">
-                        <i class="bi bi-person-plus me-1"></i> Register
-                    </a>
+                <div class="collapse navbar-collapse" id="publicNav">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link text-white-50 px-3 fw-medium @(currentController == "Home" && currentAction == "Index" ? "text-white active" : "")" href="/#top">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white-50 px-3 fw-medium" href="/#platform">Platform</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white-50 px-3 fw-medium" href="/#features">Features</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white-50 px-3 fw-medium" href="/#solutions">Solutions</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white-50 px-3 fw-medium" href="/#about">About</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-2 pt-2 pt-lg-0">
+                        <a class="btn btn-sm btn-outline-light px-3 rounded-pill" asp-controller="Account" asp-action="Login">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+                        </a>
+                        <a class="btn btn-sm btn-primary px-3 rounded-pill shadow-sm" style="background-color: var(--fleet-primary); border-color: var(--fleet-primary);" asp-controller="Account" asp-action="Register">
+                            <i class="bi bi-arrow-right-circle me-1"></i> Get Started
+                        </a>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -461,14 +485,64 @@ else
         }
     </div>
 
-    <main class="py-4 flex-grow-1">
+    <main class="@(currentController == "Home" && currentAction == "Index" ? "" : "py-4 py-lg-5") flex-grow-1">
         @RenderBody()
     </main>
 
-    <footer class="footer-fleet py-3 border-top bg-white">
-        <div class="container px-3 px-lg-4 d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted small">
-            <div>&copy; 2026 - <strong>FleetFlow Pro</strong> Commercial SaaS Fleet Operations</div>
-            <div>Secure Transport Management Platform</div>
+    <footer class="footer-public py-5" style="background-color: var(--fleet-navy-dark); color: #e2e8f0; border-top: 1px solid rgba(255, 255, 255, 0.15);">
+        <div class="container px-3 px-lg-4">
+            <div class="row g-4 mb-4">
+                <div class="col-12 col-md-5">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="brand-icon me-2" style="width: 36px; height: 36px; background-color: var(--fleet-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff;">
+                            <i class="bi bi-truck-front-fill fs-5"></i>
+                        </div>
+                        <span class="fw-bold text-white fs-5">FleetFlow <span class="brand-badge">PRO</span></span>
+                    </div>
+                    <p class="mb-3" style="color: #cbd5e1; line-height: 1.7; max-width: 420px; font-size: 0.9rem;">
+                        Enterprise vehicle fleet management and trip logging platform. Bringing vehicles, drivers, transport requests, and operational telemetry together in one intelligent system.
+                    </p>
+                    <div class="d-flex align-items-center gap-2 text-white-50 small">
+                        <i class="bi bi-shield-check text-primary"></i>
+                        <span style="color: #94a3b8;">Enterprise Grade Security &bull; SQL Server LocalDB</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="text-white small fw-bold text-uppercase mb-3" style="letter-spacing: 0.06em;">Platform Navigation</div>
+                    <ul class="list-unstyled mb-0 d-flex flex-column gap-2" style="font-size: 0.9rem;">
+                        <li><a href="/#top" class="footer-link"><i class="bi bi-chevron-right me-1 text-primary" style="font-size: 0.75rem;"></i>Home</a></li>
+                        <li><a href="/#platform" class="footer-link"><i class="bi bi-chevron-right me-1 text-primary" style="font-size: 0.75rem;"></i>Platform Preview</a></li>
+                        <li><a href="/#features" class="footer-link"><i class="bi bi-chevron-right me-1 text-primary" style="font-size: 0.75rem;"></i>Features &amp; Capabilities</a></li>
+                        <li><a href="/#how-it-works" class="footer-link"><i class="bi bi-chevron-right me-1 text-primary" style="font-size: 0.75rem;"></i>How It Works</a></li>
+                        <li><a href="/#solutions" class="footer-link"><i class="bi bi-chevron-right me-1 text-primary" style="font-size: 0.75rem;"></i>Role Workspaces</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-md-4">
+                    <div class="text-white small fw-bold text-uppercase mb-3" style="letter-spacing: 0.06em;">Portals &amp; Access</div>
+                    <ul class="list-unstyled mb-0 d-flex flex-column gap-2" style="font-size: 0.9rem;">
+                        <li><a asp-controller="Account" asp-action="Login" class="footer-link"><i class="bi bi-box-arrow-in-right text-primary me-2"></i>Sign In to Portal</a></li>
+                        <li><a asp-controller="Account" asp-action="Register" class="footer-link"><i class="bi bi-person-plus text-primary me-2"></i>Register Staff Account</a></li>
+                        <li><a asp-controller="Account" asp-action="ForgotPassword" class="footer-link"><i class="bi bi-key text-primary me-2"></i>Password Recovery</a></li>
+                        <li class="pt-2 d-flex align-items-center gap-2" style="color: #e2e8f0; font-size: 0.85rem;">
+                            <i class="bi bi-envelope-at-fill text-primary fs-6"></i> 
+                            <span>Support Desk: <a href="mailto:admin@fleet.com" class="text-white fw-bold text-decoration-underline ms-1">admin@fleet.com</a></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-4 mt-4 border-top border-white border-opacity-15 d-flex flex-wrap justify-content-between align-items-center gap-2" style="color: #cbd5e1; font-size: 0.85rem;">
+                <div>
+                    &copy; 2026 <strong class="text-white">FleetFlow PRO</strong>. Commercial SaaS Fleet Operations. All rights reserved.
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-primary bg-opacity-25 text-white border border-primary border-opacity-50 px-2 py-1">ASP.NET Core 10</span>
+                    <span class="badge bg-primary bg-opacity-25 text-white border border-primary border-opacity-50 px-2 py-1">SQL Server</span>
+                    <span class="badge bg-primary bg-opacity-25 text-white border border-primary border-opacity-50 px-2 py-1">Role RBAC</span>
+                </div>
+            </div>
         </div>
     </footer>
 }

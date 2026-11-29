@@ -1,20 +1,20 @@
 @model VehicleFleetManagement.ViewModels.LoginViewModel
 @{
-    ViewData["Title"] = "Sign In - FleetFlow Pro";
+    ViewData["Title"] = "Sign In — FleetFlow PRO";
 }
 
 <div class="container py-4 py-md-5">
-    <div class="row justify-content-center align-items-center">
-        <div class="col-12 col-md-8 col-lg-5">
-            <div class="card card-modern p-4 p-sm-5 shadow-lg border-0 rounded-4">
+    <div class="row justify-content-center align-items-center min-vh-75">
+        <div class="col-12 col-md-8 col-lg-5 col-xl-4">
+            <div class="card p-4 p-sm-5 shadow-sm border rounded-4 bg-white">
                 
-                <!-- Brand Header -->
+                <!-- Brand Identity Header -->
                 <div class="text-center mb-4">
-                    <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-circle mb-3" style="background-color: var(--fleet-primary-light); color: var(--fleet-primary);">
-                        <i class="bi bi-truck-front-fill display-6"></i>
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-3 p-3 mb-3 shadow-sm" style="width: 52px; height: 52px; background-color: var(--fleet-primary); color: #ffffff;">
+                        <i class="bi bi-truck-front-fill fs-4"></i>
                     </div>
                     <h3 class="fw-bold text-dark mb-1">FleetFlow <span class="brand-badge">PRO</span></h3>
-                    <p class="text-muted small">Sign in to your fleet management account</p>
+                    <p class="text-muted small mb-0">Sign in to your commercial fleet management account</p>
                 </div>
 
                 @if (!ViewData.ModelState.IsValid && ViewData.ModelState[string.Empty] != null)
@@ -26,27 +26,27 @@
                     </div>
                 }
 
-                <!-- Email & Password Form -->
+                <!-- Authentication Form -->
                 <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" id="loginForm">
                     @Html.AntiForgeryToken()
                     
                     <div class="mb-3">
-                        <label asp-for="Email" class="form-label small fw-semibold text-dark"></label>
+                        <label asp-for="Email" class="form-label small fw-semibold text-dark">Work Email</label>
                         <div class="input-group">
                             <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-envelope"></i></span>
-                            <input asp-for="Email" class="form-control border-start-0" placeholder="your.name@company.com" autocomplete="email" required />
+                            <input asp-for="Email" class="form-control border-start-0" placeholder="name@company.com" autocomplete="email" required autofocus />
                         </div>
                         <span asp-validation-for="Email" class="text-danger small"></span>
                     </div>
 
                     <div class="mb-3">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <label asp-for="Password" class="form-label small fw-semibold text-dark mb-0"></label>
-                            <a asp-controller="Account" asp-action="ForgotPassword" class="text-decoration-none small" style="color: var(--fleet-primary);">Forgot password?</a>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label asp-for="Password" class="form-label small fw-semibold text-dark mb-0">Password</label>
+                            <a asp-controller="Account" asp-action="ForgotPassword" class="text-decoration-none small text-primary fw-medium">Forgot password?</a>
                         </div>
-                        <div class="input-group mt-1">
+                        <div class="input-group">
                             <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-lock"></i></span>
-                            <input asp-for="Password" type="password" id="loginPasswordInput" class="form-control border-start-0 border-end-0" placeholder="••••••••" autocomplete="current-password" required />
+                            <input asp-for="Password" type="password" id="loginPasswordInput" class="form-control border-start-0 border-end-0" placeholder="Enter password" autocomplete="current-password" required />
                             <button class="btn btn-outline-secondary border-start-0 bg-light text-muted" type="button" id="togglePasswordBtn" title="Show/Hide Password">
                                 <i class="bi bi-eye" id="togglePasswordIcon"></i>
                             </button>
@@ -56,10 +56,10 @@
 
                     <div class="form-check mb-4">
                         <input asp-for="RememberMe" class="form-check-input" type="checkbox" id="rememberMeCheck" />
-                        <label asp-for="RememberMe" class="form-check-label small text-muted" for="rememberMeCheck">Keep me signed in for 8 hours</label>
+                        <label asp-for="RememberMe" class="form-check-label small text-muted" for="rememberMeCheck">Keep me signed in on this device</label>
                     </div>
 
-                    <button type="submit" class="btn btn-fleet-primary w-100 py-2 d-flex align-items-center justify-content-center shadow-sm" id="submitLoginBtn">
+                    <button type="submit" class="btn btn-primary w-100 py-2 d-flex align-items-center justify-content-center shadow-sm fw-semibold rounded-pill" style="background-color: var(--fleet-primary); border-color: var(--fleet-primary);" id="submitLoginBtn">
                         <span id="btnText"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</span>
                         <span id="btnSpinner" class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
                         <span id="btnSpinnerText" class="d-none">Authenticating...</span>
@@ -68,31 +68,9 @@
 
                 <div class="text-center mt-4 pt-3 border-top">
                     <p class="text-muted small mb-0">
-                        Don't have an account? 
-                        <a asp-controller="Account" asp-action="Register" asp-route-returnUrl="@ViewData["ReturnUrl"]" class="fw-semibold text-decoration-none" style="color: var(--fleet-primary);">Create an account</a>
+                        Don't have a staff account? 
+                        <a asp-controller="Account" asp-action="Register" asp-route-returnUrl="@ViewData["ReturnUrl"]" class="fw-semibold text-decoration-none text-primary">Create an account</a>
                     </p>
-                </div>
-
-                <!-- Quick Sign-In Credential Helpers for Review & Testing -->
-                <div class="mt-4 p-3 bg-light rounded-3 border">
-                    <div class="d-flex align-items-center justify-content-between mb-2">
-                        <span class="small fw-bold text-dark"><i class="bi bi-key-fill text-primary me-1"></i> Quick Test Credentials:</span>
-                        <span class="badge bg-white text-secondary border small">Click to fill</span>
-                    </div>
-                    <div class="d-flex flex-column gap-2">
-                        <button type="button" class="btn btn-sm btn-outline-secondary text-start d-flex justify-content-between align-items-center py-1 px-2" onclick="fillCredentials('admin@fleet.com', 'Admin@123')">
-                            <span><strong class="text-dark">Admin:</strong> admin@fleet.com</span>
-                            <span class="font-monospace small text-muted">Admin@123</span>
-                        </button>
-                        <button type="button" class="btn btn-sm btn-outline-secondary text-start d-flex justify-content-between align-items-center py-1 px-2" onclick="fillCredentials('rohan.kulkarni@fleetflowpro.in', 'Driver@123')">
-                            <span><strong class="text-dark">Assigned Driver:</strong> rohan.kulkarni@fleetflowpro.in</span>
-                            <span class="font-monospace small text-muted">Driver@123</span>
-                        </button>
-                        <button type="button" class="btn btn-sm btn-outline-secondary text-start d-flex justify-content-between align-items-center py-1 px-2" onclick="fillCredentials('user@fleet.com', 'User@123')">
-                            <span><strong class="text-dark">Staff User:</strong> user@fleet.com</span>
-                            <span class="font-monospace small text-muted">User@123</span>
-                        </button>
-                    </div>
                 </div>
             </div>
         </div>
@@ -102,17 +80,6 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script>
-        // Auto-fill credential helper
-        function fillCredentials(email, password) {
-            const emailInput = document.querySelector('input[name="Email"]');
-            const passInput = document.getElementById('loginPasswordInput');
-            if (emailInput && passInput) {
-                emailInput.value = email;
-                passInput.value = password;
-                emailInput.focus();
-            }
-        }
-
         // Toggle password show/hide
         const toggleBtn = document.getElementById('togglePasswordBtn');
         const passInput = document.getElementById('loginPasswordInput');

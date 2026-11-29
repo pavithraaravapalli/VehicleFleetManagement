@@ -900,7 +900,7 @@ if (args.Contains("--verify-final"))
 // 9. Route Configuration
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Dashboard}/{action=Index}/{id?}");
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
 

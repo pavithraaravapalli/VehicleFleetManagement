@@ -8,7 +8,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
         <div class="d-flex align-items-center gap-2">
-            <h2 class="fw-bold mb-0" style="color: #172554;">@Model.FullName</h2>
+            <h2 class="fw-bold mb-0" style="color: var(--fleet-navy);">@Model.FullName</h2>
             <span class="badge bg-secondary font-monospace">@Model.LicenseNumber</span>
             @if (Model.AvailabilityStatus == "Available")
             {
@@ -100,7 +100,7 @@ else if (isLicenseExpiring)
 <!-- Driver Trip History -->
 <div class="card card-custom shadow-sm mb-4">
     <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-        <h5 class="mb-0 fw-bold" style="color: #172554;">
+        <h5 class="mb-0 fw-bold" style="color: var(--fleet-navy);">
             <i class="bi bi-signpost-2-fill me-1 text-primary"></i> Assigned Trip History (@(Model.Trips?.Count ?? 0))
         </h5>
     </div>

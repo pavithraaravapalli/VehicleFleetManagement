@@ -530,5 +530,58 @@ body {
     border-top: 1px solid var(--fleet-border);
     padding: 1rem 2rem;
     font-size: 0.85rem;
-    color: var(--fleet-text-muted);
+    color: var(--fleet-slate);
+}
+
+.footer-public {
+    background-color: var(--fleet-navy-dark) !important;
+    color: #e2e8f0 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.footer-public p {
+    color: #cbd5e1 !important;
+}
+
+.footer-link {
+    color: #cbd5e1 !important;
+    text-decoration: none;
+    transition: color 0.15s ease, transform 0.15s ease;
+    display: inline-block;
+}
+
+.footer-link:hover {
+    color: #60a5fa !important;
+    text-decoration: none;
+    transform: translateX(3px);
+}
+
+.hero-showcase-wrapper {
+    perspective: 1000px;
+}
+
+/* 5-Column Responsive Grid Utility for Dashboards */
+@media (min-width: 992px) {
+    .col-lg-custom-5 {
+        flex: 0 0 auto;
+        width: 20%;
+    }
+}
+
+/* Landing Page Smooth Enhancements */
+html {
+    scroll-behavior: smooth;
+}
+
+.hero-section {
+    position: relative;
+}
+
+.hover-elevate {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-elevate:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px -5px rgba(20, 33, 61, 0.1), 0 8px 10px -6px rgba(20, 33, 61, 0.05) !important;
 }
